@@ -32,6 +32,11 @@ void main() {
       // TODO
     });
 
+    // String purpose
+    test('to test the property `purpose`', () async {
+      // TODO
+    });
+
     // String environmentId
     test('to test the property `environmentId`', () async {
       // TODO

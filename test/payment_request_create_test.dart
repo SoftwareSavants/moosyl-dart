@@ -17,8 +17,13 @@ void main() {
       // TODO
     });
 
-    // PaymentRequestCreateAmount amount
+    // GetProductsPageParameter amount
     test('to test the property `amount`', () async {
+      // TODO
+    });
+
+    // String purpose
+    test('to test the property `purpose`', () async {
       // TODO
     });
 

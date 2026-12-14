@@ -16,6 +16,7 @@ part 'payment_request_get_data.g.dart';
 /// * [totalAmount] 
 /// * [phoneNumber] 
 /// * [transactionId] 
+/// * [purpose] 
 /// * [environmentId] 
 /// * [retryCount] 
 /// * [createdAt] 
@@ -36,6 +37,9 @@ abstract class PaymentRequestGetData implements Built<PaymentRequestGetData, Pay
 
   @BuiltValueField(wireName: r'transactionId')
   String get transactionId;
+
+  @BuiltValueField(wireName: r'purpose')
+  String get purpose;
 
   @BuiltValueField(wireName: r'environmentId')
   String get environmentId;
@@ -95,6 +99,11 @@ class _$PaymentRequestGetDataSerializer implements PrimitiveSerializer<PaymentRe
     yield r'transactionId';
     yield serializers.serialize(
       object.transactionId,
+      specifiedType: const FullType(String),
+    );
+    yield r'purpose';
+    yield serializers.serialize(
+      object.purpose,
       specifiedType: const FullType(String),
     );
     yield r'environmentId';
@@ -176,6 +185,13 @@ class _$PaymentRequestGetDataSerializer implements PrimitiveSerializer<PaymentRe
           ) as String;
           result.transactionId = valueDes;
           break;
+        case r'purpose':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.purpose = valueDes;
+          break;
         case r'environmentId':
           final valueDes = serializers.deserialize(
             value,
@@ -232,4 +248,5 @@ class _$PaymentRequestGetDataSerializer implements PrimitiveSerializer<PaymentRe
     return result.build();
   }
 }
+
 
