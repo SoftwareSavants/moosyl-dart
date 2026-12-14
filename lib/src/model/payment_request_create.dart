@@ -3,7 +3,8 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:moosyl/src/model/payment_request_create_amount.dart';
+import 'package:built_collection/built_collection.dart';
+import 'package:moosyl/src/model/get_products_page_parameter.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -15,6 +16,7 @@ part 'payment_request_create.g.dart';
 /// * [phoneNumber] 
 /// * [transactionId] 
 /// * [amount] 
+/// * [purpose] 
 @BuiltValue()
 abstract class PaymentRequestCreate implements Built<PaymentRequestCreate, PaymentRequestCreateBuilder> {
   @BuiltValueField(wireName: r'phoneNumber')
@@ -24,7 +26,11 @@ abstract class PaymentRequestCreate implements Built<PaymentRequestCreate, Payme
   String get transactionId;
 
   @BuiltValueField(wireName: r'amount')
-  PaymentRequestCreateAmount get amount;
+  GetProductsPageParameter get amount;
+
+  @BuiltValueField(wireName: r'purpose')
+  PaymentRequestCreatePurposeEnum? get purpose;
+  // enum purposeEnum {  payment,  deposit,  };
 
   PaymentRequestCreate._();
 
@@ -64,8 +70,15 @@ class _$PaymentRequestCreateSerializer implements PrimitiveSerializer<PaymentReq
     yield r'amount';
     yield serializers.serialize(
       object.amount,
-      specifiedType: const FullType(PaymentRequestCreateAmount),
+      specifiedType: const FullType(GetProductsPageParameter),
     );
+    if (object.purpose != null) {
+      yield r'purpose';
+      yield serializers.serialize(
+        object.purpose,
+        specifiedType: const FullType(PaymentRequestCreatePurposeEnum),
+      );
+    }
   }
 
   @override
@@ -107,9 +120,17 @@ class _$PaymentRequestCreateSerializer implements PrimitiveSerializer<PaymentReq
         case r'amount':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(PaymentRequestCreateAmount),
-          ) as PaymentRequestCreateAmount;
+            specifiedType: const FullType(GetProductsPageParameter),
+          ) as GetProductsPageParameter;
           result.amount.replace(valueDes);
+          break;
+        case r'purpose':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(PaymentRequestCreatePurposeEnum),
+          ) as PaymentRequestCreatePurposeEnum?;
+          if (valueDes == null) continue;
+          result.purpose = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -138,5 +159,21 @@ class _$PaymentRequestCreateSerializer implements PrimitiveSerializer<PaymentReq
     );
     return result.build();
   }
+}
+
+
+class PaymentRequestCreatePurposeEnum extends EnumClass {
+
+  @BuiltValueEnumConst(wireName: r'payment')
+  static const PaymentRequestCreatePurposeEnum payment = _$paymentRequestCreatePurposeEnum_payment;
+  @BuiltValueEnumConst(wireName: r'deposit')
+  static const PaymentRequestCreatePurposeEnum deposit = _$paymentRequestCreatePurposeEnum_deposit;
+
+  static Serializer<PaymentRequestCreatePurposeEnum> get serializer => _$paymentRequestCreatePurposeEnumSerializer;
+
+  const PaymentRequestCreatePurposeEnum._(String name): super(name);
+
+  static BuiltSet<PaymentRequestCreatePurposeEnum> get values => _$paymentRequestCreatePurposeEnumValues;
+  static PaymentRequestCreatePurposeEnum valueOf(String name) => _$paymentRequestCreatePurposeEnumValueOf(name);
 }
 

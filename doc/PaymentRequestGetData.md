@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **totalAmount** | **int** |  | 
 **phoneNumber** | **String** |  | 
 **transactionId** | **String** |  | 
+**purpose** | **String** |  | 
 **environmentId** | **String** |  | 
 **retryCount** | **int** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
